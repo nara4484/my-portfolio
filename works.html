@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 포트폴리오 | Works</title>
+    <style>
+        /* 기본 스타일 설정 (기존 일관성 유지) */
+        :root {
+            --bg-color: #0f0f0f;
+            --text-color: #f0f0f0;
+            --point-color: #808000; /* 올리브색 */
+            --sub-text: #8a8a8a;
+            --card-bg: #1a1a1a;
+            --modal-overlay: rgba(0, 0, 0, 0.85);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Pretendard', -apple-system, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* 네비게이션 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 10%;
+            display: flex;
+            justify-content: flex-end;
+            z-index: 100;
+            background: rgba(15, 15, 15, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 3rem;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            opacity: 0.7;
+        }
+
+        nav a:hover { opacity: 1; color: var(--point-color); }
+        nav a.active { opacity: 1; color: var(--point-color); border-bottom: 2px solid var(--point-color); }
+
+        /* 메인 컨테이너 */
+        .container {
+            max-width: 1200px;
+            margin: 150px auto 100px;
+            padding: 0 5%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        header h1 { font-size: 2.5rem; color: var(--point-color); margin-bottom: 10px; }
+        header p { color: var(--sub-text); font-size: 1.1rem; }
+
+        /* 프로젝트 카드 그리드 */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--point-color);
+            box-shadow: 0 10px 30px rgba(128, 128, 0, 0.2);
+        }
+
+        .project-tag { color: var(--point-color); font-size: 0.85rem; font-weight: 600; margin-bottom: 15px; letter-spacing: 1px; }
+        .project-card h3 { font-size: 1.5rem; margin-bottom: 15px; word-break: keep-all; }
+        .project-card p { color: var(--sub-text); font-size: 0.95rem; margin-bottom: 25px; flex-grow: 1; }
+
+        .result-box {
+            background: rgba(128, 128, 0, 0.1);
+            border-left: 3px solid var(--point-color);
+            padding: 12px 15px;
+            margin-bottom: 25px;
+        }
+        .result-box span { display: block; font-size: 0.8rem; color: var(--sub-text); }
+        .result-box strong { font-size: 1.1rem; color: var(--point-color); }
+
+        .view-btn {
+            display: inline-block;
+            text-align: center;
+            cursor: pointer;
+            color: var(--text-color);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 0;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .view-btn:hover { background: var(--point-color); border-color: var(--point-color); color: white; }
+
+        /* 모달 스타일 */
+        .modal {
+            display: none; /* 기본적으로 숨김 */
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--modal-overlay);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            margin: auto;
+            padding: 40px;
+            border: 1px solid var(--point-color);
+            border-radius: 25px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            box-shadow: 0 0 50px rgba(128, 128, 0, 0.3);
+            animation: modalFadeIn 0.4s;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            color: var(--sub-text);
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-btn:hover { color: var(--point-color); }
+
+        .modal-header { color: var(--point-color); font-size: 1.8rem; margin-bottom: 20px; border-bottom: 1px solid rgba(128, 128, 0, 0.3); padding-bottom: 10px; }
+        .modal-body { font-size: 1.1rem; line-height: 1.8; color: var(--text-color); white-space: pre-line; }
+
+        /* 반응형 */
+        @media (max-width: 1024px) { .project-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .project-grid { grid-template-columns: 1fr; } .container { margin-top: 120px; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="works.html" class="active">Works</a>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>PROJECTS</h1>
+            <p>데이터와 AI를 통해 도출한 실질적인 성과들입니다.</p>
+        </header>
+
+        <div class="project-grid">
+            <div class="project-card">
+                <div>
+                    <div class="project-tag">Marketing</div>
+                    <h3>AI 활용 개인화 타겟 광고 캠페인</h3>
+                    <p>AI 알고리즘을 활용하여 고객 세그먼트를 분석하고...</p>
+                    <div class="result-box">
+                        <span>핵심 성과</span>
+                        <strong>클릭률(CTR) 20% 상승</strong>
+                    </div>
+                </div>
+                <div class="view-btn" onclick="openModal('AI 활용 개인화 타겟 광고 캠페인', 'AI 알고리즘을 활용하여 고객 세그먼트를 정밀 분석하고, 고객별 구매 여정에 맞춘 최적화된 개인화 메시지를 전달하는 캠페인을 기획 및 수행했습니다.\n\n주요 성과:\n- 타겟팅 정확도 대폭 향상\n- 기존 캠페인 대비 클릭률 20% 상승\n- 전환 비용 15% 절감')">자세히 보기</div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <div class="project-tag">Automation</div>
+                    <h3>파이썬 기반 보고서 자동 생성 봇</h3>
+                    <p>매일 수집되는 방대한 데이터를 자동으로 취합하여...</p>
+                    <div class="result-box">
+                        <span>핵심 성과</span>
+                        <strong>업무 시간 50% 단축</strong>
+                    </div>
+                </div>
+                <div class="view-btn" onclick="openModal('파이썬 기반 보고서 자동 생성 봇', '매일 수작업으로 이루어지던 5개 채널의 데이터 수집 및 정제 과정을 파이썬 스크립트로 자동화했습니다. \n\n주요 기능:\n- 데이터 크롤링 및 Pandas 데이터 정제\n- 시각화 차트 자동 삽입\n- 이메일 발송 자동화\n\n결과: 단순 반복 업무 시간이 50% 이상 단축되어 핵심 전략 기획에 집중할 수 있게 되었습니다.')">자세히 보기</div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <div class="project-tag">Analysis</div>
+                    <h3>KOSPI 시황 데이터 시각화 대시보드</h3>
+                    <p>Tableau를 활용하여 복잡한 시장 지표를 한눈에...</p>
+                    <div class="result-box">
+                        <span>핵심 성과</span>
+                        <strong>실시간 데이터 인사이트 제공</strong>
+                    </div>
+                </div>
+                <div class="view-btn" onclick="openModal('KOSPI 시황 데이터 시각화 대시보드', '복잡한 금융 데이터를 비전문가도 쉽게 이해할 수 있도록 Tableau 인터랙티브 대시보드로 시각화했습니다. \n\n주요 특징:\n- 실시간 시황 업데이트 연동\n- 업종별/종목별 등락률 비교 기능\n- 이동평균선 및 변동성 지표 직관화\n\n이를 통해 빠른 시장 인사이트 도출이 가능해졌습니다.')">자세히 보기</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modalTitle" class="modal-header"></div>
+            <div id="modalDescription" class="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById("projectModal");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalDescription = document.getElementById("modalDescription");
+
+        // 모달 열기
+        function openModal(title, description) {
+            modalTitle.innerText = title;
+            modalDescription.innerText = description;
+            modal.style.display = "flex";
+            document.body.style.overflow = "hidden"; // 배경 스크롤 방지
+        }
+
+        // 모달 닫기
+        function closeModal() {
+            modal.style.display = "none";
+            document.body.style.overflow = "auto"; // 배경 스크롤 허용
+        }
+
+        // 모달 바깥 영역 클릭 시 닫기
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
